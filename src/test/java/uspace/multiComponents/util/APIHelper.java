@@ -91,6 +91,12 @@ public class APIHelper {
         return makePostRequest(uri, newHyperdriveModuleDto);
     }
 
+    public static Response getCabinAttributions(String cruiseId, String criteria) {
+        return given().port(UspaceMain.PORT)
+                      .queryParam("criteria", criteria)
+                      .when().get("/cruises/" + cruiseId + "/cabins");
+    }
+
     private static Response makeGetRequest(String uri) {
         return given().port(UspaceMain.PORT)
                       .when().get(uri);

@@ -1,0 +1,16 @@
+{
+  "cabins": [
+    {
+      "category": "STANDARD",
+      "ids": ["A1", "A2", "B1"]
+    },
+    {
+      "category": "DELUXE",
+      "ids": ["K1"]
+    },
+    {
+      "category": "SUITE",
+      "ids": ["R1", "R2"]
+    }
+  ]
+}

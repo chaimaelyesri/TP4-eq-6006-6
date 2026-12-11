@@ -3,7 +3,7 @@
     <h1>Cabin Attributions</h1>
     <div>
       <label for="criteria">Attribution Criteria:</label>
-      <select id="criteria" v-model="criteria">
+      <select id="criteria" v-model="criteria" data-cy="cabin-attribution-criteria">
         <option value="bookingDateTime">Par ordre de date de réservation</option>
         <option value="travelers">Par nombre de voyageurs, puis par ordre de date de réservation</option>
       </select>
@@ -12,7 +12,7 @@
 
     <div v-if="cabins.length">
       <h2>Cabins</h2>
-      <table >
+      <table data-cy="cabin-attribution-table">
         <thead>
         <tr>
           <th>Cabin ID</th>
@@ -57,6 +57,7 @@ const fetchCabinAttributions = async (): Promise<void> => {
     console.log('Fetched cabin attributions:', cabins.value);
 
   } catch (error: any) {
+    cabins.value = [];
     console.error('Failed to fetch cabin attributions', error);
   }
 }

@@ -26,12 +26,16 @@ import uspace.application.cruise.CruiseAssembler;
 import uspace.application.cruise.CruiseService;
 import uspace.application.cruise.booking.BookingTravelerAssembler;
 import uspace.application.cruise.booking.traveler.TravelerService;
+import uspace.application.cruise.cabin.CabinAttributionAssembler;
+import uspace.application.cruise.cabin.CabinService;
 import uspace.configuration.ConfigurationsAllCruises;
 import uspace.domain.account.AccountDeletionValidator;
 import uspace.domain.account.AccountRepository;
 import uspace.domain.cruise.CruiseRepository;
 import uspace.domain.cruise.booking.BookingFactory;
 import uspace.domain.cruise.booking.traveler.TravelerFactory;
+import uspace.domain.cruise.cabin.CabinRegistry;
+import uspace.domain.cruise.cabin.attribution.ordering.BookingOrderingStrategyFactory;
 import uspace.domain.cruise.hyperdrive.HyperdriveStabilityValidator;
 import uspace.domain.cruise.hyperdrive.module.HyperdriveModuleFactory;
 import uspace.infra.hyperdrive.StandardHyperdriveStabilityValidator;
@@ -41,6 +45,7 @@ import uspace.infra.persistence.hibernate.HibernateAccountRepository;
 import uspace.infra.persistence.hibernate.HibernateCruiseRepository;
 import uspace.infra.persistence.inMemory.InMemoryAccountRepository;
 import uspace.infra.persistence.inMemory.InMemoryCruiseRepository;
+import uspace.infra.cabin.CabinJsonReader;
 import uspace.infra.sport.SportJsonReader;
 
 import java.time.LocalTime;
@@ -50,6 +55,7 @@ public class ConfigurationServerRest extends AbstractBinder {
     private final static String LOCAL_DATE_FORMAT = "yyyy-MM-dd";
     private final static LocalTime HYPERDRIVE_ACTIVATION_TIME = LocalTime.of(1,0,0);
     private static final String SPORT_JSON_PATH = "src/main/resources/data/sports.json";
+    private static final String CABIN_JSON_PATH = "src/main/resources/data/cabins.json";
     private static CruiseRepository CruiseRepositoryInstance = new HibernateCruiseRepository();
     private static AccountRepository AccountRepositoryInstance = new HibernateAccountRepository();
 
@@ -76,6 +82,7 @@ public class ConfigurationServerRest extends AbstractBinder {
         bindAsContract(HyperdriveModuleAssembler.class);
         bindAsContract(CruiseAssembler.class);
         bindAsContract(AccountAssembler.class);
+        bindAsContract(CabinAttributionAssembler.class);
 
         bind(DateTimeFormatter.ISO_LOCAL_DATE_TIME).to(DateTimeFormatter.class);
         bindAsContract(LocalDateTimeParser.class);
@@ -86,6 +93,8 @@ public class ConfigurationServerRest extends AbstractBinder {
 
         bindAsContract(OxygenCalculationValidator.class);
         bind(new SportJsonReader(SPORT_JSON_PATH)).to(SportRegistry.class);
+        bind(new CabinJsonReader(CABIN_JSON_PATH)).to(CabinRegistry.class);
+        bindAsContract(BookingOrderingStrategyFactory.class);
 
         bindAsContract(CrewMemberDtoValidator.class);
         bindAsContract(ZeroGravityExperienceRequestValidator.class);
@@ -101,6 +110,7 @@ public class ConfigurationServerRest extends AbstractBinder {
         bindAsContract(HyperdriveModuleService.class);
         bindAsContract(BookingService.class);
         bindAsContract(CruiseService.class);
+        bindAsContract(CabinService.class);
         bindAsContract(AccountService.class);
     }
 }
