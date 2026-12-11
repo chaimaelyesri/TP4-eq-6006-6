@@ -56,6 +56,14 @@ public class Booking {
         return bookingDateTime;
     }
 
+    public int getNumberOfTravelers() {
+        return travelers.size();
+    }
+
+    public boolean isOfCabinType(CabinType otherCabinType) {
+        return cabinType == otherCabinType;
+    }
+
     public void validate(CruiseDateTime cruiseDepartureDateTime) {
         if (travelers.isEmpty()) {
             throw new NoTravelerToBookException();

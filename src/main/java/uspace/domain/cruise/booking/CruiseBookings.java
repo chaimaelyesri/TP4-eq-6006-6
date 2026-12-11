@@ -3,6 +3,8 @@ package uspace.domain.cruise.booking;
 import jakarta.persistence.*;
 import uspace.domain.cruise.oxygen.Oxygen;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 
 @Entity
@@ -28,6 +30,10 @@ public class CruiseBookings {
 
     public Booking findById(BookingId bookingId) {
         return bookings.get(bookingId);
+    }
+
+    public List<Booking> getAllBookings() {
+        return new ArrayList<>(bookings.values());
     }
 
     public Oxygen getTotalOxygenConsumptionPerMinutes() {

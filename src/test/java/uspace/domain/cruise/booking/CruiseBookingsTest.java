@@ -8,6 +8,7 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import uspace.domain.cruise.oxygen.Oxygen;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -56,6 +57,14 @@ class CruiseBookingsTest {
         Oxygen totalOxygenConsumptionPerMinutes = cruiseBookings.getTotalOxygenConsumptionPerMinutes();
 
         assertEquals(expectedTotalOxygenConsumption, totalOxygenConsumptionPerMinutes);
+    }
+
+    @Test
+    void givenBookings_whenGetAllBookings_thenReturnAllBookings() {
+        List<Booking> allBookings = cruiseBookings.getAllBookings();
+
+        assertEquals(2, allBookings.size());
+        assertTrue(allBookings.containsAll(List.of(bookingMock, otherBookingMock)));
     }
 
 }

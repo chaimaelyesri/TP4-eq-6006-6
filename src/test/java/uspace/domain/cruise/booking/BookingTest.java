@@ -87,6 +87,27 @@ class BookingTest {
         booking = new Booking(ANY_BOOKING_ID, List.of(), ANY_CABIN_TYPE, ANY_BOOKING_DATE_TIME);
     }
 
+    @Test
+    void givenTravelers_whenGetNumberOfTravelers_thenReturnNumberOfTravelersInBooking() {
+        int numberOfTravelers = booking.getNumberOfTravelers();
+
+        assertEquals(2, numberOfTravelers);
+    }
+
+    @Test
+    void givenSameCabinType_whenIsOfCabinType_thenReturnTrue() {
+        boolean isOfCabinType = booking.isOfCabinType(ANY_CABIN_TYPE);
+
+        assertTrue(isOfCabinType);
+    }
+
+    @Test
+    void givenOtherCabinType_whenIsOfCabinType_thenReturnFalse() {
+        boolean isOfCabinType = booking.isOfCabinType(CabinType.SUITE);
+
+        assertFalse(isOfCabinType);
+    }
+
     private void givenExistingTraveler() {
         when(travelerMock.getId()).thenReturn(ANY_TRAVELER_ID);
         booking = new Booking(ANY_BOOKING_ID, List.of(travelerMock), ANY_CABIN_TYPE, ANY_BOOKING_DATE_TIME);

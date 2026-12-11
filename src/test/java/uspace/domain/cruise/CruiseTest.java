@@ -12,6 +12,9 @@ import uspace.domain.cruise.booking.CruiseBookings;
 import uspace.domain.cruise.booking.traveler.TravelerId;
 import uspace.domain.cruise.booking.traveler.exceptions.TravelerNotFoundException;
 import uspace.domain.cruise.cabin.CabinAvailabilities;
+import uspace.domain.cruise.cabin.Cabins;
+import uspace.domain.cruise.cabin.attribution.CabinAttribution;
+import uspace.domain.cruise.cabin.attribution.ordering.BookingOrderingStrategy;
 import uspace.domain.cruise.crew.Crew;
 import uspace.domain.cruise.crew.crewMember.CrewMember;
 import uspace.domain.cruise.dateTime.CruiseDateTime;
@@ -30,6 +33,7 @@ import uspace.domain.cruise.zeroGravityExperience.ZeroGravityExperience;
 import uspace.domain.cruise.zeroGravityExperience.exceptions.ZeroGravityExperienceBookingTimeException;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.verify;
@@ -74,12 +78,30 @@ class CruiseTest {
     private OxygenCalculatorFactory oxygenCalculatorFactoryMock;
     @Mock
     private OxygenCalculator oxygenCalculatorMock;
+    @Mock
+    private Cabins cabinsMock;
+    @Mock
+    private BookingOrderingStrategy bookingOrderingStrategyMock;
 
     @BeforeEach
     void createCruise() {
         cruise = new Cruise(ANY_CRUISE_ID, ANY_DEPARTURE_DATE_TIME, ANY_END_DATE_TIME,
                             cabinAvailabilitiesMock, cruiseBookingsMock, zeroGravityExperienceMock,
                             hyperdriveInventoryMock, crewMock, oxygenCalculatorFactoryMock);
+    }
+
+    @Test
+    void givenBookingOrderingStrategy_whenAttributeCabins_thenCabinsAreAttributedToBookingsOrderedByStrategy() {
+        List<Booking> anyBookings = List.of(bookingMock);
+        List<Booking> anyOrderedBookings = List.of(bookingMock);
+        List<CabinAttribution> anyCabinAttributions = List.of();
+        when(cruiseBookingsMock.getAllBookings()).thenReturn(anyBookings);
+        when(bookingOrderingStrategyMock.order(anyBookings)).thenReturn(anyOrderedBookings);
+        when(cabinsMock.attribute(anyOrderedBookings)).thenReturn(anyCabinAttributions);
+
+        List<CabinAttribution> cabinAttributions = cruise.attributeCabins(cabinsMock, bookingOrderingStrategyMock);
+
+        assertSame(anyCabinAttributions, cabinAttributions);
     }
 
     @Test

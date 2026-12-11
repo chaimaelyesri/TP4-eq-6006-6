@@ -7,6 +7,9 @@ import uspace.domain.cruise.booking.*;
 import uspace.domain.cruise.booking.traveler.TravelerId;
 import uspace.domain.cruise.booking.traveler.exceptions.TravelerNotFoundException;
 import uspace.domain.cruise.cabin.CabinAvailabilities;
+import uspace.domain.cruise.cabin.Cabins;
+import uspace.domain.cruise.cabin.attribution.CabinAttribution;
+import uspace.domain.cruise.cabin.attribution.ordering.BookingOrderingStrategy;
 import uspace.domain.cruise.crew.Crew;
 import uspace.domain.cruise.crew.crewMember.CrewMember;
 import uspace.domain.cruise.dateTime.CruiseDateTime;
@@ -160,6 +163,11 @@ public class Cruise {
         OxygenCalculator oxygenCalculator = oxygenCalculatorFactory.create(calculationCruiseDateTime, departureDateTime,
                                                                            endDateTime);
         return oxygenCalculator.calculateRequiredOxygen(cruiseBookings, crew);
+    }
+
+    public List<CabinAttribution> attributeCabins(Cabins cabins, BookingOrderingStrategy bookingOrderingStrategy) {
+        List<Booking> orderedBookings = bookingOrderingStrategy.order(cruiseBookings.getAllBookings());
+        return cabins.attribute(orderedBookings);
     }
 
     public void bookSport(BookingId bookingId, TravelerId travelerId, Sport sport) {

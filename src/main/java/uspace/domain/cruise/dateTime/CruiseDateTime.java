@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 
 @Embeddable
-public class CruiseDateTime {
+public class CruiseDateTime implements Comparable<CruiseDateTime> {
     private LocalDateTime localDateTime;
 
     public CruiseDateTime() {
@@ -39,6 +39,11 @@ public class CruiseDateTime {
 
     public boolean isBetween(CruiseDateTime firstDateTime, CruiseDateTime lastDateTime) {
         return !localDateTime.isBefore(firstDateTime.localDateTime) && !localDateTime.isAfter(lastDateTime.localDateTime);
+    }
+
+    @Override
+    public int compareTo(CruiseDateTime otherCruiseDateTime) {
+        return localDateTime.compareTo(otherCruiseDateTime.localDateTime);
     }
 
     @Override

@@ -79,4 +79,27 @@ class CruiseDateTimeTest {
 
         assertTrue(isBetween);
     }
+
+    @Test
+    void givenLaterCruiseDateTime_whenCompareTo_thenReturnNegative() {
+        int comparison = ANY_CRUISE_DATE_TIME.compareTo(ANY_LATER_CRUISE_DATE_TIME);
+
+        assertTrue(comparison < 0);
+    }
+
+    @Test
+    void givenEarlierCruiseDateTime_whenCompareTo_thenReturnPositive() {
+        int comparison = ANY_LATER_CRUISE_DATE_TIME.compareTo(ANY_CRUISE_DATE_TIME);
+
+        assertTrue(comparison > 0);
+    }
+
+    @Test
+    void givenSameCruiseDateTime_whenCompareTo_thenReturnZero() {
+        CruiseDateTime sameCruiseDateTime = new CruiseDateTime(ANY_LOCAL_DATE_TIME);
+
+        int comparison = ANY_CRUISE_DATE_TIME.compareTo(sameCruiseDateTime);
+
+        assertEquals(0, comparison);
+    }
 }
