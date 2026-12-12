@@ -1,6 +1,7 @@
 package uspace.domain.cruise.booking;
 
 import jakarta.persistence.*;
+import uspace.domain.cruise.booking.traveler.Traveler;
 import uspace.domain.cruise.oxygen.Oxygen;
 
 import java.util.ArrayList;
@@ -34,6 +35,14 @@ public class CruiseBookings {
 
     public List<Booking> getAllBookings() {
         return new ArrayList<>(bookings.values());
+    }
+
+    public List<Traveler> getAllTravelers() {
+        List<Traveler> travelers = new ArrayList<>();
+        for (Booking booking : bookings.values()) {
+            travelers.addAll(booking.getTravelers());
+        }
+        return travelers;
     }
 
     public Oxygen getTotalOxygenConsumptionPerMinutes() {

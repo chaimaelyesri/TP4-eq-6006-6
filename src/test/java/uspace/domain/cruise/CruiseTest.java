@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.junit.jupiter.api.function.Executable;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import uspace.domain.cruise.booking.Booking;
@@ -18,6 +19,10 @@ import uspace.domain.cruise.cabin.attribution.ordering.BookingOrderingStrategy;
 import uspace.domain.cruise.crew.Crew;
 import uspace.domain.cruise.crew.crewMember.CrewMember;
 import uspace.domain.cruise.dateTime.CruiseDateTime;
+import uspace.domain.cruise.booking.traveler.Traveler;
+import uspace.domain.cruise.emergencyShuttle.EmergencyShuttleFleet;
+import uspace.domain.cruise.emergencyShuttle.EmergencyShuttleManifest;
+import uspace.domain.cruise.emergencyShuttle.EmergencyShuttleOccupant;
 import uspace.domain.cruise.hyperdrive.HyperdriveInventory;
 import uspace.domain.cruise.hyperdrive.module.HyperdriveModule;
 import uspace.domain.cruise.hyperdrive.module.exceptions.InvalidHyperdriveModuleActivationDateException;
@@ -82,6 +87,12 @@ class CruiseTest {
     private Cabins cabinsMock;
     @Mock
     private BookingOrderingStrategy bookingOrderingStrategyMock;
+    @Mock
+    private EmergencyShuttleFleet emergencyShuttleFleetMock;
+    @Mock
+    private EmergencyShuttleManifest emergencyShuttleManifestMock;
+    @Mock
+    private Traveler travelerMock;
 
     @BeforeEach
     void createCruise() {
@@ -102,6 +113,19 @@ class CruiseTest {
         List<CabinAttribution> cabinAttributions = cruise.attributeCabins(cabinsMock, bookingOrderingStrategyMock);
 
         assertSame(anyCabinAttributions, cabinAttributions);
+    }
+
+    @Test
+    void whenGetEmergencyShuttleManifest_thenOccupantsFromTravelersAndCrewAreAllocatedByFleet() {
+        when(cruiseBookingsMock.getAllTravelers()).thenReturn(List.of(travelerMock));
+        when(crewMock.getAllCrewMembers()).thenReturn(List.of(ANY_CREW_MEMBER));
+        ArgumentCaptor<List<EmergencyShuttleOccupant>> occupantsCaptor = ArgumentCaptor.forClass(List.class);
+        when(emergencyShuttleFleetMock.allocate(occupantsCaptor.capture())).thenReturn(emergencyShuttleManifestMock);
+
+        EmergencyShuttleManifest manifest = cruise.getEmergencyShuttleManifest(emergencyShuttleFleetMock);
+
+        assertSame(emergencyShuttleManifestMock, manifest);
+        assertEquals(2, occupantsCaptor.getValue().size());
     }
 
     @Test

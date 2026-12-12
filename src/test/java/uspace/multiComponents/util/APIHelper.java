@@ -4,6 +4,7 @@ import io.restassured.response.Response;
 import uspace.UspaceMain;
 import uspace.api.cruise.booking.traveler.zeroGravityExperienceRequest.ZeroGravityExperienceRequest;
 import uspace.application.account.dtos.AccountDto;
+import uspace.application.cruise.crew.dtos.CrewMemberDto;
 import uspace.application.cruise.booking.dtos.newBooking.NewBookingDto;
 import uspace.application.cruise.booking.dtos.newBooking.NewBookingTravelerDto;
 import uspace.application.cruise.booking.traveler.dtos.SportBookingDto;
@@ -95,6 +96,17 @@ public class APIHelper {
         return given().port(UspaceMain.PORT)
                       .queryParam("criteria", criteria)
                       .when().get("/cruises/" + cruiseId + "/cabins");
+    }
+
+    public static Response createCrewMember(String cruiseId, String employeeId, String name) {
+        CrewMemberDto crewMemberDto = new CrewMemberDto(employeeId, name);
+
+        String uri = "/cruises/" + cruiseId + "/crewMembers";
+        return makePostRequest(uri, crewMemberDto);
+    }
+
+    public static Response getEmergencyShuttleManifest(String cruiseId) {
+        return makeGetRequest("/cruises/" + cruiseId + "/emergencyShuttles");
     }
 
     private static Response makeGetRequest(String uri) {

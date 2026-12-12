@@ -27,6 +27,10 @@ public class CrewMember {
         return employeeId;
     }
 
+    public CrewMemberName getName() {
+        return name;
+    }
+
     public Oxygen getOxygenConsumptionPerMinute() {
         return oxygenConsumptionPerMinute;
     }
