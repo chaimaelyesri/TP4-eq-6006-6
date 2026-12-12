@@ -13,6 +13,12 @@ import uspace.domain.cruise.cabin.attribution.ordering.BookingOrderingStrategy;
 import uspace.domain.cruise.crew.Crew;
 import uspace.domain.cruise.crew.crewMember.CrewMember;
 import uspace.domain.cruise.dateTime.CruiseDateTime;
+import uspace.domain.cruise.emergencyShuttle.CrewMemberOccupant;
+import uspace.domain.cruise.emergencyShuttle.EmergencyShuttleFleet;
+import uspace.domain.cruise.emergencyShuttle.EmergencyShuttleManifest;
+import uspace.domain.cruise.emergencyShuttle.EmergencyShuttleOccupant;
+import uspace.domain.cruise.emergencyShuttle.TravelerOccupant;
+import uspace.domain.cruise.booking.traveler.Traveler;
 import uspace.domain.cruise.hyperdrive.HyperdriveInventory;
 import uspace.domain.cruise.hyperdrive.module.maintenance.HyperdriveMaintenance;
 import uspace.domain.cruise.hyperdrive.module.maintenance.exceptions.EmployeeNotFoundException;
@@ -27,6 +33,7 @@ import uspace.domain.cruise.sport.Sport;
 import uspace.domain.cruise.zeroGravityExperience.ZeroGravityExperience;
 import uspace.domain.cruise.zeroGravityExperience.exceptions.ZeroGravityExperienceBookingTimeException;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Entity
@@ -163,6 +170,18 @@ public class Cruise {
         OxygenCalculator oxygenCalculator = oxygenCalculatorFactory.create(calculationCruiseDateTime, departureDateTime,
                                                                            endDateTime);
         return oxygenCalculator.calculateRequiredOxygen(cruiseBookings, crew);
+    }
+
+    public EmergencyShuttleManifest getEmergencyShuttleManifest(EmergencyShuttleFleet emergencyShuttleFleet) {
+        List<EmergencyShuttleOccupant> occupants = new ArrayList<>();
+        for (Traveler traveler : cruiseBookings.getAllTravelers()) {
+            occupants.add(new TravelerOccupant(traveler));
+        }
+        for (CrewMember crewMember : crew.getAllCrewMembers()) {
+            occupants.add(new CrewMemberOccupant(crewMember));
+        }
+
+        return emergencyShuttleFleet.allocate(occupants);
     }
 
     public List<CabinAttribution> attributeCabins(Cabins cabins, BookingOrderingStrategy bookingOrderingStrategy) {

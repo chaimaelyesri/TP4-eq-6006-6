@@ -28,7 +28,10 @@ import uspace.application.cruise.booking.BookingTravelerAssembler;
 import uspace.application.cruise.booking.traveler.TravelerService;
 import uspace.application.cruise.cabin.CabinAttributionAssembler;
 import uspace.application.cruise.cabin.CabinService;
+import uspace.application.cruise.emergencyShuttle.EmergencyShuttleManifestAssembler;
+import uspace.application.cruise.emergencyShuttle.EmergencyShuttleService;
 import uspace.configuration.ConfigurationsAllCruises;
+import uspace.domain.cruise.emergencyShuttle.EmergencyShuttleFleet;
 import uspace.domain.account.AccountDeletionValidator;
 import uspace.domain.account.AccountRepository;
 import uspace.domain.cruise.CruiseRepository;
@@ -83,6 +86,7 @@ public class ConfigurationServerRest extends AbstractBinder {
         bindAsContract(CruiseAssembler.class);
         bindAsContract(AccountAssembler.class);
         bindAsContract(CabinAttributionAssembler.class);
+        bindAsContract(EmergencyShuttleManifestAssembler.class);
 
         bind(DateTimeFormatter.ISO_LOCAL_DATE_TIME).to(DateTimeFormatter.class);
         bindAsContract(LocalDateTimeParser.class);
@@ -95,6 +99,7 @@ public class ConfigurationServerRest extends AbstractBinder {
         bind(new SportJsonReader(SPORT_JSON_PATH)).to(SportRegistry.class);
         bind(new CabinJsonReader(CABIN_JSON_PATH)).to(CabinRegistry.class);
         bindAsContract(BookingOrderingStrategyFactory.class);
+        bind(ConfigurationsAllCruises.EMERGENCY_SHUTTLE_FLEET).to(EmergencyShuttleFleet.class);
 
         bindAsContract(CrewMemberDtoValidator.class);
         bindAsContract(ZeroGravityExperienceRequestValidator.class);
@@ -111,6 +116,7 @@ public class ConfigurationServerRest extends AbstractBinder {
         bindAsContract(BookingService.class);
         bindAsContract(CruiseService.class);
         bindAsContract(CabinService.class);
+        bindAsContract(EmergencyShuttleService.class);
         bindAsContract(AccountService.class);
     }
 }
